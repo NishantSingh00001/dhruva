@@ -1,0 +1,25 @@
+services:
+  - type: worker
+    name: telemetry-sim
+    runtime: go
+    repo: https://github.com/NishantSingh00001/dhruva
+    branch: main
+    region: oregon
+    plan: starter
+    buildCommand: cd backend && go build -o sim ./cmd/telemetry-sim
+    startCommand: cd backend && ./sim
+    envVars:
+      - key: KAFKA_BROKERS
+        sync: false
+      - key: KAFKA_TOPIC
+        sync: false
+      - key: KAFKA_USERNAME
+        sync: false
+      - key: KAFKA_PASSWORD
+        sync: false
+      - key: KAFKA_SASL_MECHANISM
+        sync: false
+      - key: KAFKA_TLS
+        sync: false
+      - key: SIM_INTERVAL
+        value: 4s
