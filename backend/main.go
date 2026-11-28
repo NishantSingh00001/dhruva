@@ -37,6 +37,7 @@ func main() {
 	if app.apiKey == "" {
 		log.Print("WARNING: API_KEY is not set; the API is open to anyone")
 	}
+	seedDemoGeofences(app)
 	srv := &http.Server{Addr: addr, Handler: app.routes(), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 15 * time.Second, IdleTimeout: 60 * time.Second}
 
 	kafkaCtx, stopKafka := context.WithCancel(context.Background())
