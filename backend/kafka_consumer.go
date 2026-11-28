@@ -124,8 +124,8 @@ func runKafkaConsumer(ctx context.Context, a *App, cfg KafkaConfig) {
 			return
 		}
 		dialer.SASLMechanism = mech
-		dialer.TLS = &tls.Config{}
-	} else if cfg.TLS {
+	}
+	if cfg.TLS {
 		dialer.TLS = &tls.Config{}
 	}
 
